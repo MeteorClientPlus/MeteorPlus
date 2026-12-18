@@ -28,9 +28,18 @@ import java.util.ArrayList;
 import static nekiplay.meteorplus.utils.CriticalsUtils.allowCrit;
 import static nekiplay.meteorplus.utils.CriticalsUtils.needCrit;
 import static nekiplay.meteorplus.utils.RaycastUtils.raycastEntity;
-import static net.minecraft.util.Mth.*;
+import static net.minecraft.util.Mth.length;
+import static net.minecraft.util.Mth.wrapDegrees;
 
 public class Matrix extends KillAuraPlusMode {
+	private static double clamp(double value, double min, double max) {
+		return Math.max(min, Math.min(max, value));
+	}
+
+	private static float clamp(float value, float min, float max) {
+		return Math.max(min, Math.min(max, value));
+	}
+
 	public Matrix() {
 		super(KillAuraPlusModes.Matrix);
 	}

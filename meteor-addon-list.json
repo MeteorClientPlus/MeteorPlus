@@ -19,9 +19,10 @@
     "1.21.11",
     "26.1.2",
     "26.2",
-		"26.3"
+		"26.3",
+		"26.4"
   ],
-  "icon": "https://github.com/MeteorClientPlus/MeteorPlus/blob/26.3/src/main/resources/assets/meteorplus/logo.png?raw=true",
+  "icon": "https://github.com/MeteorClientPlus/MeteorPlus/blob/26.4/src/main/resources/assets/meteorplus/logo.png?raw=true",
   "discord": "https://discord.gg/N3gqYc7GRS",
   "homepage": "https://meteorclientplus.github.io/",
   "feature_directories": {

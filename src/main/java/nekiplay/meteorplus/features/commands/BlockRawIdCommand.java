@@ -2,7 +2,7 @@ package nekiplay.meteorplus.features.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import meteordevelopment.meteorclient.commands.Command;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -14,7 +14,7 @@ public class BlockRawIdCommand extends Command {
 		super("rawblockid", "Get raw block id under mouse");
 	}
 
-	public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+	public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
 		builder.executes(context -> {
 			if (mc.hitResult != null && mc.hitResult.getType() == HitResult.Type.BLOCK) {
 				BlockPos pos = ((BlockHitResult) mc.hitResult).getBlockPos();

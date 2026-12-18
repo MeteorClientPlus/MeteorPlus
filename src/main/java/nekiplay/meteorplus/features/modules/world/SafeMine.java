@@ -124,7 +124,7 @@ public class SafeMine extends Module {
 
 	@EventHandler
 	private void onCanWalkOnFluid(CanWalkOnFluidEvent event) {
-		if ((event.fluidState.getType() == Fluids.LAVA || event.fluidState.getType() == Fluids.FLOWING_LAVA) && solidLava.get()) {
+		if (event.fluidState.getType() == Fluids.LAVA && solidLava.get()) {
 			event.walkOnFluid = true;
 			if (solidLavaFreeze.get()) {
 				freeze = true;

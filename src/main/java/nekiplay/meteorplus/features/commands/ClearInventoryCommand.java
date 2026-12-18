@@ -2,7 +2,7 @@ package nekiplay.meteorplus.features.commands;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import meteordevelopment.meteorclient.commands.Command;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.ItemStack;
 
@@ -13,7 +13,7 @@ public class ClearInventoryCommand extends Command {
 		super("clearinv", "Clear inventory");
 	}
 
-	public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+	public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
 		builder.executes(context -> {
 			for (int i = 0; i < mc.player.getInventory().getContainerSize(); i++) {
 				ItemStack itemStack = mc.player.getInventory().getItem(i);

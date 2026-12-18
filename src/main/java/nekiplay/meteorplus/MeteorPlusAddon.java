@@ -221,7 +221,7 @@ public class MeteorPlusAddon extends MeteorAddon {
 
 	@Override
 	public GithubRepo getRepo() {
-		return new GithubRepo("MeteorClientPlus", "MeteorPlus", "26.3", null);
+		return new GithubRepo("MeteorClientPlus", "MeteorPlus", "26.4", null);
 	}
 
 	@Override

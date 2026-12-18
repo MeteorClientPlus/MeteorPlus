@@ -3,7 +3,7 @@ package nekiplay.meteorplus.features.commands;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import meteordevelopment.meteorclient.commands.Command;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -13,7 +13,7 @@ public class ItemRawIdCommand extends Command {
 		super("rawitemid", "Get raw item id");
 	}
 
-	public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+	public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
 		builder.executes(context -> {
 			ItemStack itemStack = mc.player.getMainHandItem();
 			if (itemStack != null) {

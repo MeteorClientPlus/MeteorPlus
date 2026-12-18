@@ -8,7 +8,7 @@ import meteordevelopment.meteorclient.utils.network.MeteorExecutor;
 import meteordevelopment.meteorclient.utils.player.ChatUtils;
 import meteordevelopment.meteorclient.utils.world.BlockIterator;
 import meteordevelopment.meteorclient.utils.world.BlockUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.block.Block;
@@ -28,7 +28,7 @@ public class GotoPlusCommand extends Command {
 	private final Pool<Cross> crossPool = new Pool<>(Cross::new);
 	private final List<Cross> crosses = new ArrayList<>();
 
-	public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+	public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
 		builder.then(literal("nolight").executes(c -> {
 			MeteorExecutor.execute(() -> {
 				for (Cross cross : crosses) crossPool.free(cross);

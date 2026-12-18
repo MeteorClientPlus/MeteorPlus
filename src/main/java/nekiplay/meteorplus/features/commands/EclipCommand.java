@@ -10,7 +10,7 @@ import meteordevelopment.meteorclient.utils.player.FindItemResult;
 import meteordevelopment.meteorclient.utils.player.InvUtils;
 import meteordevelopment.orbit.EventHandler;
 import nekiplay.meteorplus.utils.ElytraUtils;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
@@ -23,7 +23,7 @@ public class EclipCommand extends Command {
 		super("eclip", "Elytra clip need elytra bypass most anticheats");
 	}
 
-	public void build(LiteralArgumentBuilder<ClientSuggestionProvider> builder) {
+	public void build(LiteralArgumentBuilder<SuggestionContext> builder) {
 		builder.then(argument("blocks", DoubleArgumentType.doubleArg()).executes(context -> {
 			LocalPlayer player = mc.player;
 			assert player != null;
