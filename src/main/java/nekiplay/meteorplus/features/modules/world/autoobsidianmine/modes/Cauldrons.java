@@ -158,7 +158,7 @@ public class Cauldrons extends AutoObsidianFarmMode {
 								BlockPos blockPos2 = blockPos.relative(direction);
 
 								if (blockPos2.equals(placing)) {
-									Rotations.rotate(yaw, pitch, 10, true, () -> {
+									Rotations.rotate(yaw, pitch, 10, () -> {
 										InvUtils.swap(lavaBucket.slot(), true);
 										mc.gameMode.useItem(mc.player, InteractionHand.MAIN_HAND);
 										placed++;
