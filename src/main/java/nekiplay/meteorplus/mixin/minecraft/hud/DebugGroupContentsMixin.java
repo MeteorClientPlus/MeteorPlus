@@ -28,7 +28,7 @@ import java.util.List;
 import java.util.Map;
 
 @Mixin(value = DebugGroupContents.class, priority = 1001)
-public class DebugScreenOverlayMixin {
+public class DebugGroupContentsMixin {
 	@Shadow @Final private List<String> lines;
 	@Shadow @Final private List<Pair<String, Component>> facts;
 
