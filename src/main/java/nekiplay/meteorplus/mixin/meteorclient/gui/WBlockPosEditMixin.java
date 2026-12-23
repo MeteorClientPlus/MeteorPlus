@@ -37,16 +37,21 @@ public class WBlockPosEditMixin extends WHorizontalList {
 
 	@Inject(method = "addTextBox", at = @At("HEAD"), cancellable = true)
 	private void addTextBox(CallbackInfo ci) {
-		this.textBoxX = this.add(this.theme.textBox(Integer.toString(this.value.getX()), this::filterFixed)).minWidth(75.0).widget();
+		boolean spoofFake = isFakeSpoof();
+		int displayX = this.value.getX() + (spoofFake ? ConfigModifier.get().x_spoof.get() : 0);
+		int displayZ = this.value.getZ() + (spoofFake ? ConfigModifier.get().z_spoof.get() : 0);
+
+		this.textBoxX = this.add(this.theme.textBox(Integer.toString(displayX), this::filterFixed)).minWidth(75.0).widget();
 		this.textBoxY = this.add(this.theme.textBox(Integer.toString(this.value.getY()), this::filterFixed)).minWidth(75.0).widget();
-		this.textBoxZ = this.add(this.theme.textBox(Integer.toString(this.value.getZ()), this::filterFixed)).minWidth(75.0).widget();
+		this.textBoxZ = this.add(this.theme.textBox(Integer.toString(displayZ), this::filterFixed)).minWidth(75.0).widget();
 		this.textBoxX.actionOnUnfocused = () -> {
 			try {
 				this.lastValue = this.value;
 				if (this.textBoxX.get().isEmpty()) {
 					this.set(new BlockPos(0, 0, 0));
 				} else {
-					this.set(new BlockPos(Integer.parseInt(this.textBoxX.get()) - ConfigModifier.get().x_spoof.get(), this.value.getY(), this.value.getZ()));
+					int offset = isFakeSpoof() ? ConfigModifier.get().x_spoof.get() : 0;
+					this.set(new BlockPos(Integer.parseInt(this.textBoxX.get()) - offset, this.value.getY(), this.value.getZ()));
 				}
 
 				this.newValueCheck();
@@ -72,11 +77,8 @@ public class WBlockPosEditMixin extends WHorizontalList {
 				if (this.textBoxZ.get().isEmpty()) {
 					this.set(new BlockPos(0, 0, 0));
 				} else {
-					if (ConfigModifier.get().spoofMode.get() == SpoofMode.Fake) {
-						this.set(new BlockPos(this.value.getX(), this.value.getY(), Integer.parseInt(this.textBoxZ.get())));
-					} else {
-						this.set(new BlockPos(this.value.getX(), this.value.getY(), Integer.parseInt(this.textBoxZ.get()) - ConfigModifier.get().z_spoof.get()));
-					}
+					int offset = isFakeSpoof() ? ConfigModifier.get().z_spoof.get() : 0;
+					this.set(new BlockPos(this.value.getX(), this.value.getY(), Integer.parseInt(this.textBoxZ.get()) - offset));
 				}
 
 				this.newValueCheck();
@@ -84,7 +86,7 @@ public class WBlockPosEditMixin extends WHorizontalList {
 			}
 		};
 
-		if (ConfigModifier.get().positionProtection.get()) {
+		if (isSensorSpoof()) {
 			textBoxX.set("***");
 			updateRender(textBoxX);
 			textBoxY.set("***");
@@ -96,9 +98,19 @@ public class WBlockPosEditMixin extends WHorizontalList {
 	}
 
 	@Unique
+	private boolean isFakeSpoof() {
+		return ConfigModifier.get().positionProtection.get() && ConfigModifier.get().spoofMode.get() == SpoofMode.Fake;
+	}
+
+	@Unique
+	private boolean isSensorSpoof() {
+		return ConfigModifier.get().positionProtection.get() && ConfigModifier.get().spoofMode.get() == SpoofMode.Sensor;
+	}
+
+	@Unique
 	private void updateRender(WTextBox textBox) {
-		textBoxX.setFocused(true);
-		textBoxX.setFocused(false);
+		textBox.setFocused(true);
+		textBox.setFocused(false);
 	}
 
 	@Unique
