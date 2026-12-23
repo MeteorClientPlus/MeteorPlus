@@ -4,12 +4,12 @@ mod-version = "1.0.9.5+26.3"
 # Fabric (https://fabricmc.net/develop)
 jdk = "25"
 minecraft = "26.3"
-fabric-loader = "0.19.5"
-fabric-api = "0.163.0+26.3"
+fabric-loader = "0.20.1"
+fabric-api = "0.170.0+26.3"
 
 # Plugins
 # Loom (https://github.com/FabricMC/fabric-loom)
-loom = "1.18-SNAPSHOT"
+loom = "1.20-SNAPSHOT"
 
 # Meteor (https://github.com/MeteorDevelopment/meteor-client)
 meteor = "26.3-SNAPSHOT"
@@ -17,11 +17,11 @@ baritone = "26.3-SNAPSHOT"
 
 # Xaero's Mods
 # XaeroLib
-xlib = "1.7.17"
+xlib = "1.8.11"
 # Xaero's World Map (https://modrinth.com/mod/xaeros-world-map/versions)
-xwm = "1.47.0"
+xwm = "1.47.3"
 # Xaero's Minimap (https://modrinth.com/mod/xaeros-minimap/versions)
-xmm = "26.6.0"
+xmm = "26.6.3"
 
 # Where Is It (https://modrinth.com/mod/where-is-it-port/versions)
 whereisit = "2.7.5.2+26.3"
